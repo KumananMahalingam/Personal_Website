@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Kumanan Mahalingam — The Paper Portfolio</title>
+  <meta name="description" content="Projects by Kumanan Mahalingam: Proofr, OpenScore, an LSTM trading model and UniversityHub." />
+  <link rel="preload" href="fonts/PaperDisplayCondensed.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=6" />
+  <script>
+    // Arriving from another page of this site: start covered by the black panel, which then lifts (script.js).
+    try {
+      if (sessionStorage.getItem("curtain")) {
+        sessionStorage.removeItem("curtain");
+        document.documentElement.classList.add("curtain-in");
+        // never leave the page covered if script.js fails to run
+        setTimeout(function () { document.documentElement.classList.remove("curtain-in"); }, 4000);
+      }
+    } catch (err) {}
+  </script>
+</head>
+<body class="page-work" data-page="projects">
+
+  <!-- ================= MENU OVERLAY (same as index.html) ================= -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <div class="menu-top">
+      <span></span>
+      <span class="logo">The Paper Portfolio</span>
+      <button class="menu-close" id="menuClose" type="button" aria-label="Close menu">
+        <span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="menu-nav" aria-label="Main">
+      <a href="index.html" data-target="index" data-to-index><span>Index</span></a>
+      <a href="projects.html" data-target="projects"><span>Projects</span></a>
+      <a href="index.html#experience" data-target="experience" data-to-index><span>Experience</span></a>
+      <a href="index.html#resume" data-target="resume" data-to-index><span>Resume</span></a>
+    </nav>
+
+    <div class="menu-social">
+      <a href="https://www.linkedin.com/in/kumanan-mahalingam-4a213638b/" target="_blank" rel="noopener">LinkedIn</a>
+      <span aria-hidden="true">•</span>
+      <a href="https://github.com/KumananMahalingam" target="_blank" rel="noopener">GitHub</a>
+      <span aria-hidden="true">•</span>
+      <a href="mailto:kmahalin@uwaterloo.ca">kmahalin@uwaterloo.ca</a>
+    </div>
+
+    <div class="menu-edge" aria-hidden="true">
+      <svg viewBox="0 0 1000 120" preserveAspectRatio="none" focusable="false">
+        <defs>
+          <filter id="tearFiber" x="-2%" y="-20%" width="104%" height="140%">
+            <feTurbulence class="tear-noise" type="fractalNoise" baseFrequency="0.5 0.06" numOctaves="3" seed="3" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G" result="frayed" />
+            <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="8" result="grain" />
+            <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.42  0 0 0 0 0.37  0 0 0 0.45 0" result="grainTint" />
+            <feComposite in="grainTint" in2="frayed" operator="in" result="grainOnPaper" />
+            <feMerge><feMergeNode in="frayed" /><feMergeNode in="grainOnPaper" /></feMerge>
+          </filter>
+          <filter id="tearInk" x="-2%" y="-20%" width="104%" height="140%">
+            <feTurbulence class="tear-noise" type="fractalNoise" baseFrequency="0.7 0.09" numOctaves="2" seed="5" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </defs>
+        <path class="edge-fiber" filter="url(#tearFiber)" />
+        <path class="edge-ink" filter="url(#tearInk)" />
+      </svg>
+    </div>
+  </div>
+
+  <div class="paper work-page" id="paper">
+
+    <!-- ================= VERTICAL SIDEBAR ================= -->
+    <header class="side">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-controls="menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <a class="logo side-logo" href="index.html" data-to-index>The Paper Portfolio</a>
+      <span class="side-loc">Toronto, ON</span>
+    </header>
+
+    <!-- ================= HORIZONTAL TRACK ================= -->
+    <main class="track" id="track">
+
+      <section class="feat-intro">
+       <div class="feat-grid">
+        <div class="feat-head">
+          <h1 class="feat-title">
+            <span class="feat-box">Featured</span>
+            <span class="feat-row">
+              <span class="feat-box">Work</span>
+              <!-- postage stamp -->
+              <svg class="stamp" viewBox="0 0 120 140" role="img" aria-label="Stamp: K. Mahalingam, Toronto, 2025 to 2026">
+                <defs>
+                  <mask id="perf">
+                    <rect width="120" height="140" fill="#fff" />
+                    <g fill="#000" id="perfDots"></g>
+                  </mask>
+                </defs>
+                <rect width="120" height="140" fill="#e3ddd2" mask="url(#perf)" />
+                <rect x="9" y="9" width="102" height="122" fill="none" stroke="#1e1d1b" stroke-opacity=".25" />
+                <g stroke="#e0602b" stroke-width="1.6" stroke-linecap="round" id="stampRays"></g>
+                <path d="M30 76 q4 -14 7 0 t6 0 q2 -9 5 -1 t5 3 q3 -7 6 0 t5 -2 q3 4 7 1 t8 0 h10" fill="none" stroke="#1e1d1b" stroke-width="1.3" />
+                <text x="60" y="100" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="7" fill="#1e1d1b">K. Mahalingam · Toronto</text>
+                <text x="60" y="112" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="6.2" letter-spacing=".6" fill="#1e1d1b">REF: 2025 — 2026</text>
+              </svg>
+            </span>
+          </h1>
+        </div>
+
+        <p class="feat-copy">Each project here started as a problem I wanted to solve. Open a file to see what I built, how it works and the numbers behind it.</p>
+
+        <nav class="feat-index" aria-label="Project contents">
+          <p class="label">Contents</p>
+          <a href="#proofr" data-open="proofr"><span class="fi-no">01</span><span class="fi-name">Proofr</span><span class="fi-dots"></span><span class="fi-year">2026</span></a>
+          <a href="#openscore" data-open="openscore"><span class="fi-no">02</span><span class="fi-name">OpenScore</span><span class="fi-dots"></span><span class="fi-year">2026</span></a>
+          <a href="#lstm" data-open="lstm"><span class="fi-no">03</span><span class="fi-name">LSTM Trading Model</span><span class="fi-dots"></span><span class="fi-year">2025</span></a>
+          <a href="#universityhub" data-open="universityhub"><span class="fi-no">04</span><span class="fi-name">UniversityHub</span><span class="fi-dots"></span><span class="fi-year">2025</span></a>
+        </nav>
+
+        <p class="tip feat-tip"><span>Tip!</span> Click a title to open it. Scroll or drag sideways to browse.</p>
+       </div>
+      </section>
+
+      <!-- ===== PROOFR ===== -->
+      <article class="project" id="proofr">
+        <button class="spine" type="button" aria-expanded="false" aria-controls="panel-proofr">
+          <span class="spine-title">Proofr</span>
+          <span class="spine-meta"><span class="spine-year">2026</span></span>
+        </button>
+        <div class="panel" id="panel-proofr" role="region" aria-label="Proofr details" inert>
+          <div class="panel-inner">
+            <ul class="panel-tags"><li>Mobile</li><li>AI</li></ul>
+            <h2 class="panel-title">Proofr</h2>
+            <p class="panel-desc">A shared math whiteboard for iOS and Android. Write your working by hand and Proofr checks each line as you go.</p>
+            <a class="btn panel-link" href="https://github.com/KumananMahalingam/Proofr" target="_blank" rel="noopener">View on GitHub ↗</a>
+
+            <div class="panel-media phones">
+              <img src="images/proofr_demo_1.png" alt="Proofr home screen listing a team's whiteboards" loading="lazy" width="1080" height="2400" />
+              <img src="images/proofr_demo_3.png" alt="Handwritten steps solving 16 − 2t = 5t + 9, each line marked correct" loading="lazy" width="1080" height="2400" />
+              <img src="images/proofr_demo_2.png" alt="Problem Analysis panel with locked hints and a solution warning" loading="lazy" width="1080" height="2400" />
+            </div>
+
+            <ul class="panel-points">
+              <li>Boards sync between devices in under 100ms through Liveblocks CRDTs.</li>
+              <li>A vision LLM grades each handwritten line, held to 12 requests a minute.</li>
+              <li>The tutor panel reads a photographed problem and gives 3 hints, then a full solution.</li>
+            </ul>
+            <p class="panel-stack">React Native · TypeScript · Expo · Skia · Liveblocks · Convex · Clerk</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== OPENSCORE ===== -->
+      <article class="project" id="openscore">
+        <button class="spine" type="button" aria-expanded="false" aria-controls="panel-openscore">
+          <span class="spine-title">OpenScore</span>
+          <span class="spine-meta"><span class="spine-year">2026</span></span>
+        </button>
+        <div class="panel" id="panel-openscore" role="region" aria-label="OpenScore details" inert>
+          <div class="panel-inner">
+            <ul class="panel-tags"><li>Fintech</li><li>Hackathon</li></ul>
+            <h2 class="panel-title">OpenScore</h2>
+            <p class="panel-desc">Credit reports for people the credit bureaus can't see, built from their bank transactions instead of a credit history.</p>
+            <a class="btn panel-link" href="https://github.com/aadya-khanna/OpenScore" target="_blank" rel="noopener">View on GitHub ↗</a>
+
+            <div class="panel-media">
+              <img src="images/openscore.png" data-fallback="https://opengraph.githubassets.com/1/aadya-khanna/OpenScore" alt="OpenScore" loading="lazy" />
+            </div>
+
+            <ul class="panel-points">
+              <li>Reads 90 days of transactions through Plaid's banking APIs.</li>
+              <li>Scores 4 weighted factors: accounts 40%, alternative income 30%, cash-flow volatility 20%, credentials 10%.</li>
+              <li>Auth0 sign-in and the Gemini API turn the data into a report.</li>
+            </ul>
+            <p class="panel-stack">Python · Flask · MongoDB · React · Plaid · Gemini API</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== LSTM TRADING MODEL ===== -->
+      <article class="project" id="lstm">
+        <button class="spine" type="button" aria-expanded="false" aria-controls="panel-lstm">
+          <span class="spine-title">LSTM Trading</span>
+          <span class="spine-meta"><span class="spine-year">2025</span></span>
+        </button>
+        <div class="panel" id="panel-lstm" role="region" aria-label="LSTM Trading Model details" inert>
+          <div class="panel-inner">
+            <ul class="panel-tags"><li>Machine Learning</li><li>Finance</li></ul>
+            <h2 class="panel-title">LSTM Trading Model</h2>
+            <p class="panel-desc">A trading platform that predicts the next day's S&amp;P 500 prices by reading the news alongside the charts.</p>
+            <a class="btn panel-link" href="https://github.com/KumananMahalingam/Trading_Python" target="_blank" rel="noopener">View on GitHub ↗</a>
+
+            <div class="panel-media">
+              <img src="images/Trading3.png" alt="Trading platform showing an AMZN candlestick chart with indicators and the model's forecast" loading="lazy" width="1902" height="852" />
+              <img src="images/Trading1.png" alt="Model prediction card with next close and backtest accuracy" loading="lazy" width="1532" height="407" />
+            </div>
+
+            <ul class="panel-points">
+              <li>Trained on daily prices plus sentiment from 43,000+ news articles.</li>
+              <li>News sentiment improved accuracy 12% over a price-only model.</li>
+              <li>57% directional accuracy on a held-out 30-day backtest.</li>
+            </ul>
+            <p class="panel-stack">Python · PyTorch · Go · React · Redis · PostgreSQL · Docker</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== UNIVERSITYHUB ===== -->
+      <article class="project" id="universityhub">
+        <button class="spine" type="button" aria-expanded="false" aria-controls="panel-universityhub">
+          <span class="spine-title">UniversityHub</span>
+          <span class="spine-meta"><span class="spine-year">2025</span></span>
+        </button>
+        <div class="panel" id="panel-universityhub" role="region" aria-label="UniversityHub details" inert>
+          <div class="panel-inner">
+            <ul class="panel-tags"><li>Full-Stack</li><li>Cloud</li></ul>
+            <h2 class="panel-title">UniversityHub</h2>
+            <p class="panel-desc">Helps students compare universities, estimate their admission chances and read reviews from other students.</p>
+            <a class="btn panel-link" href="https://github.com/KumananMahalingam/University_Hub" target="_blank" rel="noopener">View on GitHub ↗</a>
+
+            <div class="panel-media">
+              <img src="images/universityhub.png" data-fallback="https://opengraph.githubassets.com/1/KumananMahalingam/University_Hub" alt="UniversityHub" loading="lazy" />
+            </div>
+
+            <ul class="panel-points">
+              <li>Spring Boot API with 8+ endpoints on AWS, up 99.9% of the time for 100+ users.</li>
+              <li>JWT sign-in and bcrypt-hashed passwords through Spring Security.</li>
+              <li>Amazon RDS connection reuse cut query latency 45%.</li>
+            </ul>
+            <p class="panel-stack">Java · Spring Boot · React · PostgreSQL · AWS · Docker</p>
+          </div>
+        </div>
+      </article>
+
+      <div class="track-end" aria-hidden="true"></div>
+    </main>
+  </div>
+
+  <script src="script.js?v=6"></script>
+  <script src="projects.js?v=6"></script>
+</body>
+</html>

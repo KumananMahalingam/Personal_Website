@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kumanan Mahalingam — The Paper Portfolio</title>
+  <meta name="description" content="Kumanan Mahalingam, software engineer and University of Waterloo math student. Projects, experience, and resume." />
+  <link rel="preload" href="fonts/PaperDisplayCondensed.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=6" />
+  <script>
+    // Arriving from another page of this site: start covered by the black panel, which then lifts (script.js).
+    try {
+      if (sessionStorage.getItem("curtain")) {
+        sessionStorage.removeItem("curtain");
+        document.documentElement.classList.add("curtain-in");
+        // never leave the page covered if script.js fails to run
+        setTimeout(function () { document.documentElement.classList.remove("curtain-in"); }, 4000);
+      }
+    } catch (err) {}
+  </script>
+</head>
+<body class="intro-running">
+  <script>
+    // Coming back from another page of this site: skip the intro (it plays on a fresh visit or reload).
+    try {
+      if (sessionStorage.getItem("skipIntro")) {
+        sessionStorage.removeItem("skipIntro");
+        document.body.classList.remove("intro-running");
+      }
+    } catch (err) {}
+  </script>
+
+  <p class="skip-hint" aria-hidden="true">Click to skip</p>
+
+  <!-- ================= MENU OVERLAY ================= -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <div class="menu-top">
+      <span></span>
+      <span class="logo">The Paper Portfolio</span>
+      <button class="menu-close" id="menuClose" type="button" aria-label="Close menu">
+        <span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="menu-nav" aria-label="Main">
+      <a href="#index" data-target="index"><span>Index</span></a>
+      <a href="projects.html" data-target="projects"><span>Projects</span></a>
+      <a href="#experience" data-target="experience"><span>Experience</span></a>
+      <a href="#resume" data-target="resume"><span>Resume</span></a>
+    </nav>
+
+    <div class="menu-social">
+      <a href="https://www.linkedin.com/in/kumanan-mahalingam-4a213638b/" target="_blank" rel="noopener">LinkedIn</a>
+      <span aria-hidden="true">•</span>
+      <a href="https://github.com/KumananMahalingam" target="_blank" rel="noopener">GitHub</a>
+      <span aria-hidden="true">•</span>
+      <a href="mailto:kmahalin@uwaterloo.ca">kmahalin@uwaterloo.ca</a>
+    </div>
+
+    <!-- Torn paper edge on the leading side of the panel. Paths are drawn by script.js. -->
+    <div class="menu-edge" aria-hidden="true">
+      <svg viewBox="0 0 1000 120" preserveAspectRatio="none" focusable="false">
+        <defs>
+          <filter id="tearFiber" x="-2%" y="-20%" width="104%" height="140%">
+            <feTurbulence class="tear-noise" type="fractalNoise" baseFrequency="0.5 0.06" numOctaves="3" seed="3" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G" result="frayed" />
+            <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="8" result="grain" />
+            <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.42  0 0 0 0 0.37  0 0 0 0.45 0" result="grainTint" />
+            <feComposite in="grainTint" in2="frayed" operator="in" result="grainOnPaper" />
+            <feMerge><feMergeNode in="frayed" /><feMergeNode in="grainOnPaper" /></feMerge>
+          </filter>
+          <filter id="tearInk" x="-2%" y="-20%" width="104%" height="140%">
+            <feTurbulence class="tear-noise" type="fractalNoise" baseFrequency="0.7 0.09" numOctaves="2" seed="5" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </defs>
+        <path class="edge-fiber" filter="url(#tearFiber)" />
+        <path class="edge-ink" filter="url(#tearInk)" />
+      </svg>
+    </div>
+  </div>
+
+  <div class="paper" id="paper">
+
+    <!-- ================= TOP BAR ================= -->
+    <header class="topbar">
+      <span class="topbar-loc">Toronto, ON</span>
+      <a class="logo" href="#index">The Paper Portfolio</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-controls="menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <main>
+
+      <!-- ================= INDEX / HERO ================= -->
+      <section id="index" class="hero">
+        <div class="name-banner">
+          <span class="fit-text">Kumanan Mahalingam</span>
+        </div>
+
+        <div class="hero-row">
+          <h1 class="display hero-title">Summary</h1>
+          <p class="hero-bio">Student at the University of Waterloo. I build full-stack apps, ML models and developer tools.</p>
+          <div class="hero-now">
+            <p class="label">Latest</p>
+            <p>SWE Intern @ <strong>LoginRadius</strong>, Summer 2026.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PROJECTS ================= -->
+      <section id="work" class="work">
+        <article class="work-card">
+          <a class="work-img" href="https://github.com/KumananMahalingam/Trading_Python" target="_blank" rel="noopener" aria-label="LSTM Trading Model on GitHub">
+            <img src="images/lstm-trading.png" data-fallback="https://opengraph.githubassets.com/1/KumananMahalingam/Trading_Python" alt="LSTM Trading Model" loading="lazy" />
+          </a>
+          <h3 class="work-title">LSTM Trading Model</h3>
+          <p>Predicts next-day S&amp;P 500 prices from price data and 43,000+ news headlines.</p>
+          <p class="work-stack">Python · PyTorch · Go · React</p>
+        </article>
+
+        <div class="work-intro">
+          <h2 class="display">All Work!</h2>
+          <p class="work-sub">A featured selection of things I've built.</p>
+          <p class="tip"><span>Tip!</span> Click an image to open it on GitHub</p>
+          <a class="btn work-more" href="projects.html">Project details →</a>
+        </div>
+
+        <article class="work-card">
+          <a class="work-img" href="https://github.com/KumananMahalingam/Proofr" target="_blank" rel="noopener" aria-label="Proofr on GitHub">
+            <img src="images/proofr.png" data-fallback="https://opengraph.githubassets.com/1/KumananMahalingam/Proofr" alt="Proofr" loading="lazy" />
+          </a>
+          <h3 class="work-title">Proofr</h3>
+          <p>A shared math whiteboard for iOS and Android that checks your handwriting as you go.</p>
+          <p class="work-stack">React Native · TypeScript · Skia · Liveblocks</p>
+        </article>
+
+        <article class="work-card">
+          <a class="work-img" href="https://github.com/KumananMahalingam/University_Hub" target="_blank" rel="noopener" aria-label="UniversityHub on GitHub">
+            <img src="images/universityhub.png" data-fallback="https://opengraph.githubassets.com/1/KumananMahalingam/University_Hub" alt="UniversityHub" loading="lazy" />
+          </a>
+          <h3 class="work-title">UniversityHub</h3>
+          <p>Compare universities, check admission odds and read student reviews.</p>
+          <p class="work-stack">Java · Spring Boot · React · AWS</p>
+        </article>
+
+        <article class="work-card">
+          <a class="work-img" href="https://github.com/aadya-khanna/OpenScore" target="_blank" rel="noopener" aria-label="OpenScore on GitHub">
+            <img src="images/openscore.png" data-fallback="https://opengraph.githubassets.com/1/aadya-khanna/OpenScore" alt="OpenScore" loading="lazy" />
+          </a>
+          <h3 class="work-title">OpenScore</h3>
+          <p>Credit reports built from bank transactions for people with no credit history.</p>
+          <p class="work-stack">Python · Flask · MongoDB · Plaid</p>
+        </article>
+      </section>
+
+      <!-- ================= EXPERIENCE ================= -->
+      <section id="experience" class="exp">
+        <div class="exp-head">
+          <h2 class="display">Experience!</h2>
+        </div>
+
+        <div class="exp-main">
+          <div class="exp-role">
+            <h3 class="exp-logo">
+              <a href="https://www.loginradius.com/" target="_blank" rel="noopener">
+                <img src="images/loginradius-logo.svg" alt="LoginRadius" width="160" height="36" />
+              </a>
+            </h3>
+            <p>Software Engineer Intern</p>
+            <p class="work-stack">May – Aug 2026 · Vancouver, BC</p>
+          </div>
+          <div class="stat">
+            <span class="display stat-num">100+</span>
+            <p>stores got a new login flow from my BigCommerce plugin</p>
+          </div>
+          <div class="stat">
+            <span class="display stat-num">1,800</span>
+            <p>doc pages made AI-agent-ready, plus an MCP server</p>
+          </div>
+          <div class="stat">
+            <span class="display stat-num">10x</span>
+            <p>faster test data, up to 2.6M generated test users</p>
+          </div>
+        </div>
+
+        <div class="exp-edu">
+          <h3 class="exp-logo">
+            <a href="https://uwaterloo.ca/" target="_blank" rel="noopener">
+              <img src="images/uwaterloo-logo.png" alt="University of Waterloo" width="762" height="183" />
+            </a>
+          </h3>
+          <div>
+            <p>Bachelor of Mathematics</p>
+            <p class="work-stack">Class of 2030 · Waterloo, ON</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= RESUME ================= -->
+      <section id="resume" class="resume">
+        <div class="resume-head">
+          <h2 class="display">Resume!</h2>
+          <div class="resume-actions">
+            <a class="btn" href="Kumanan_Mahalingam_Resume.pdf" download="Kumanan_Mahalingam_Resume.pdf">Download PDF</a>
+            <button class="btn" type="button" id="printBtn">Print</button>
+          </div>
+        </div>
+
+        <article class="resume-sheet">
+          <header class="r-name">
+            <h3>Kumanan Mahalingam</h3>
+            <p>
+              <a href="mailto:kmahalin@uwaterloo.ca">kmahalin@uwaterloo.ca</a> |
+              <a href="https://www.linkedin.com/in/kumanan-mahalingam-4a213638b/" target="_blank" rel="noopener">linkedin.com/in/kumanan-mahalingam</a> |
+              <a href="https://github.com/KumananMahalingam" target="_blank" rel="noopener">github.com/KumananMahalingam</a>
+            </p>
+          </header>
+
+          <section class="r-block">
+            <h4>Education</h4>
+            <div class="r-row"><span><strong>University of Waterloo</strong></span><span><strong>Expected Graduation: May 2030</strong></span></div>
+            <div class="r-row sub"><span><em>Bachelor of Mathematics (BMath)</em></span><span><em>Waterloo, ON</em></span></div>
+          </section>
+
+          <section class="r-block">
+            <h4>Experience</h4>
+            <div class="r-row"><span><strong>LoginRadius</strong></span><span>May 2026 – Aug. 2026</span></div>
+            <div class="r-row sub"><span><em>Software Engineer Intern</em></span><span><em>Vancouver, BC</em></span></div>
+            <ul>
+              <li>Built a <strong>login plugin</strong> for <strong>BigCommerce</strong> online stores that replaces the platform's sign-in screen with a unified flow for login, registration, social sign-in, and password, using LoginRadius's <strong>JavaScript SDK</strong> for <strong>100+ customers</strong>.</li>
+              <li>Deployed an <strong>AI-agent-ready</strong> documentation pipeline for a <strong>1,800+ page</strong> site, configuring it to run as daily batch jobs, and built a <strong>Model Context Protocol</strong> server, clearing <strong>4 AI agent-readiness</strong> failures.</li>
+              <li>Engineered a seeded Node.js CSV test-data generator producing up to <strong>2.6M synthetic user records</strong> with defect injection and real password hashing, cutting large-dataset generation time by <strong>10x</strong>.</li>
+            </ul>
+          </section>
+
+          <section class="r-block">
+            <h4>Projects</h4>
+
+            <div class="r-row"><span><strong>LSTM Trading Model</strong> | <em>Python, PyTorch, Go, React, Redis, PostgreSQL, Docker</em></span><span>Sep. 2025 – Dec. 2025</span></div>
+            <ul>
+              <li>Created a full-stack trading platform to run a LSTM model built on daily price data and sentiment scores from <strong>43,000+ news articles</strong> for S&amp;P 500 stocks, predicting the <strong>next-day price</strong>.</li>
+              <li>Engineered an <strong>ML pipeline</strong> to add news sentiment as an input alongside technical indicators using <strong>Natural Language Processing (NLP)</strong>, which improved <strong>prediction accuracy by 12%</strong> over a price-only baseline.</li>
+              <li>Backtested the model on a held-out <strong>30-day period of S&amp;P 500 data</strong>, keeping training and testing periods strictly separated to avoid hindsight bias and achieved <strong>57% directional accuracy</strong>.</li>
+            </ul>
+
+            <div class="r-row"><span><strong>UniversityHub</strong> | <em>Java, AWS, React, Spring Boot, PostgreSQL, Docker</em></span><span>June 2025 – Dec. 2025</span></div>
+            <ul>
+              <li>Developed a <strong>full-stack app</strong> for students to compare universities, calculate admission, and read peer reviews.</li>
+              <li>Built the backend with <strong>8+ API endpoints</strong> and deployed it using a <strong>managed container service on AWS</strong>, so the app scales automatically with traffic and <strong>stayed up 99.9%</strong> of the time for <strong>100+ concurrent users</strong>.</li>
+              <li>Replaced session-based login with token-based login (JWT) and one-way password hashing (bcrypt) using <strong>Spring Security</strong>, so raw passwords are never saved, <strong>securing 8+ protected routes</strong>.</li>
+              <li>Implemented <strong>Amazon RDS</strong> so the database reuses open connections instead of opening a new one per request, <strong>cutting query latency by 45%</strong> while supporting <strong>50+ concurrent connections</strong>.</li>
+            </ul>
+
+            <div class="r-row"><span><strong>OpenScore</strong> | <em>Python, Flask, MongoDB, React, Plaid, Gemini API</em></span><span>Jan. 2026 – Feb. 2026</span></div>
+            <ul>
+              <li>Designed and built a credit scoring platform using <strong>Flask, MongoDB, and React</strong> that generates alternative credit reports for credit-invisible populations using bank transaction data instead of credit bureau scores.</li>
+              <li>Integrated critical systems including <strong>Plaid banking APIs</strong>, <strong>Auth0 authentication</strong>, and <strong>Gemini API</strong>, processing <strong>90 days of transaction history</strong> to generate alternative credit reports.</li>
+              <li>Engineered credit scoring algorithm evaluating <strong>4 weighted factors (financial accounts 40%, alternative income 30%, cash flow volatility 20%, credentials 10%)</strong> with real-time simulations.</li>
+            </ul>
+
+            <div class="r-row"><span><strong>Proofr</strong> | <em>React Native, TypeScript, Expo, Skia, Liveblocks, Convex, Clerk</em></span><span>Apr. 2026 – Sep. 2026</span></div>
+            <ul>
+              <li>Shipped a cross-platform <strong>iOS</strong> and <strong>Android</strong> collaborative math whiteboard, rendering strokes, shapes, and sticky notes with <strong>React Native</strong> while syncing canvas state through <strong>Liveblocks CRDT</strong> with <strong>sub-100ms</strong> updates.</li>
+              <li>Engineered a handwriting verification pipeline that pixelates canvas strokes via a <strong>Skia</strong> surface and calls a <strong>vision LLM</strong> to grade each line, holding requests to <strong>12/min</strong> through debounce and rate-limits.</li>
+              <li>Developed a progressive-hint tutoring panel that OCRs a photographed problem and generates 3 escalating hints plus a worked solution across <strong>3 task-specific LLMs</strong>, gating each reveal behind explicit user action.</li>
+            </ul>
+          </section>
+
+          <section class="r-block">
+            <h4>Technical Skills</h4>
+            <p><strong>Languages:</strong> Python, JavaScript, Java, TypeScript, SQL, Go, HTML5, CSS, PHP, C++, Racket</p>
+            <p><strong>Developer Tools:</strong> AWS, Git, Kubernetes, Docker, Redis, Linux, Jupyter Notebook, Vercel, Jira</p>
+            <p><strong>Libraries/Frameworks:</strong> React Native, Flask, SpringBoot, React, Next.js, Node.js, MongoDB, PostgreSQL, Convex</p>
+          </section>
+        </article>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <span>© <span id="year">2026</span> Kumanan Mahalingam</span>
+      <a href="#index">Back to top ↑</a>
+    </footer>
+  </div>
+
+  <script src="script.js?v=6"></script>
+</body>
+</html>

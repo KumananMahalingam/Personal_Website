@@ -1,6 +1,2 @@
-# Images (project screenshots and logos), keeping the empty folder
-images/*
-!images/.gitkeep
-
 # Resume
 Kumanan_Mahalingam_Resume.pdf
